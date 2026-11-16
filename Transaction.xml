@@ -1,0 +1,45 @@
+<?xml version = "1.0"?>
+
+<!DOCTYPE Transactions [
+    <!ELEMENT Transactions (Transaction*)>
+    <!ELEMENT Transaction (methodOfPayment, amount)>
+    <!ATTLIST Transaction ID ID #REQUIRED>
+    <!ELEMENT methodOfPayment (#PCDATA)>
+    <!ELEMENT amount (#PCDATA)>
+]>
+
+
+<Transactions>
+    <Transaction ID = "TRANS_001">
+        <methodOfPayment>
+            Debit Card
+        </methodOfPayment>
+        <DateTime>
+            <Date>
+                <Year>
+                    2026
+                </Year>
+                <Month>
+                    11
+                </Month>
+                <Day>
+                    03
+                </Day>
+            </Date>
+            <Time>
+                0900
+            </Time>
+        </DateTime>
+        <amount>
+            24.56
+        </amount>
+    </Transaction>
+    <Transaction ID = "TRANS_002">
+        <methodOfPayment>
+            Cash
+        </methodOfPayment>
+        <amount>
+            34
+        </amount>
+    </Transaction>
+</Transactions>
