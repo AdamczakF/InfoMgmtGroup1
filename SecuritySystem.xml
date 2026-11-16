@@ -1,0 +1,69 @@
+<?xml version = "1.0"?>
+
+<!DOCTYPE SecuritySystem [
+    <!ELEMENT SecuritySystem (SensorStatus, SecurityStaffOnDuty, SecurityEvents)>
+    <!ATTLIST SecuritySystem SystemStatus (Normal | EventsActive | Emergency) #REQUIRED>
+
+    <!-- Sensors -->
+    <!ELEMENT SensorStatus (Humidity, Temperature, AirQuality)>
+    <!ELEMENT Humidity (#PCDATA)>
+    <!ELEMENT Temperature (#PCDATA)>
+    <!ELEMENT AirQuality (#PCDATA)>
+
+    <!-- Staff on duty -->
+    <!ELEMENT SecurityStaffOnDuty (StaffMember*)>
+    <!ELEMENT StaffMember (Name)>
+    <!ATTLIST StaffMember ID ID #REQUIRED   Type CDATA #REQUIRED>
+    <!ELEMENT Name (#PCDATA)>
+
+    <!-- Events -->
+    <!ELEMENT SecurityEvents (SecurityEvent*)>
+    <!ELEMENT SecurityEvent (Description, StaffAssigned)>
+    <!ATTLIST SecurityEvent ID ID #REQUIRED     Classification (Low | Medium | High) #REQUIRED>
+    <!ELEMENT Description (#PCDATA)>
+    <!ELEMENT StaffAssigned (StaffRef+)>
+    <!ELEMENT StaffRef EMPTY>
+    <!ATTLIST StaffRef Ref IDREF #REQUIRED>
+]>
+
+
+<SecuritySystem SystemStatus = "EventsActive">
+    <SensorStatus>
+        <Humidity>
+            12 g / m^3
+        </Humidity>
+        <Temperature>
+            26 Celcius
+        </Temperature>
+        <AirQuality>
+            5 ug / m^3
+        </AirQuality>
+    </SensorStatus>
+    <SecurityStaffOnDuty>
+        <StaffMember ID = "Staff_001" Type = "Security Guard">
+            <Name>
+                James Waldron
+            </Name>
+        </StaffMember>
+        <StaffMember ID = "Staff_002" Type = "Security Guard">
+            <Name>
+                John Bogdown
+            </Name>
+        </StaffMember>
+    </SecurityStaffOnDuty>
+    <SecurityEvents>
+        <SecurityEvent ID = "SECEV_001" Classification = "Low">
+            <Description>
+                Movement detected in alarmed area by motion sensor LGF001
+            </Description>
+            <StaffAssigned>
+                <StaffMember ID = "Staff_002" Type = "Security Guard">
+                    <Name>
+                        John Bogdown
+                    </Name>
+                </StaffMember>
+            </StaffAssigned>
+        </SecurityEvent>
+    </SecurityEvents>
+
+</SecuritySystem>

@@ -1,0 +1,63 @@
+<?xml version = "1.0"?>
+
+<!DOCTYPE Bookings [
+    <!ELEMENT Bookings (Booking*)>
+    <!ELEMENT Booking (BookedBy, Time)>
+    <!ATTLIST Booking ID ID #REQUIRED>
+    <!ELEMENT BookedBy (#PCDATA)>
+    <!ELEMENT Time (#PCDATA)>
+    <!ELEMENT NumberOfAttendees (#PCDATA)>
+    <!ELEMENT StaffAssigned (StaffMember*)>
+    <!ELEMENT StaffMember (Name)>
+    <!ATTLIST StaffMember ID ID #REQUIRED Type CDATA #REQUIRED>
+    <!ELEMENT Name (#PCDATA)>
+    <!ELEMENT EventVenues (EventVenue*)>
+    <!ELEMENT EventVenue (RoomName, MaxCapacity)>
+    <!ATTLIST EventVenue ID ID #REQUIRED>
+    <!ELEMENT RoomName (#PCDATA)>
+    <!ELEMENT Capacity (#PCDATA)>
+]>
+
+<Bookings>
+    <Booking ID = "BOOK_001">
+        <BookedBy>
+            Tim Appleseed
+        </BookedBy>
+        <Time>
+            23-11-2026 | 9:00
+        </Time>
+        <NumberOfAttendees>
+            200
+        </NumberOfAttendees>
+        <StaffAssigned>
+            <StaffMember ID = "Staff_003" Type = "Caterer">
+                <Name>
+                    Adam Doe
+                </Name>
+            </StaffMember>
+        </StaffAssigned>
+        <EventVenues>
+            <EventVenue ID = "ROOM_LCR1">
+                <RoomName>
+                    Large Conference Room
+                </RoomName>
+                <MaxCapacity>
+                    200
+                </maxCapacity>
+            </EventVenue>
+        </EventVenues>
+    </Booking>
+    <Booking ID = "BOOK_002">
+        <BookedBy>
+            Hitesh Johnson
+        </BookedBy>
+        <Time>
+            25-11-2026 | 14:15
+        </Time>
+        <NumberOfAttendees>
+            3
+        </NumberOfAttendees>
+        <StaffAssigned/>
+        <EventVenues/>
+    </Booking>
+</Bookings>
