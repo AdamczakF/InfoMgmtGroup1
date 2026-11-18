@@ -11,19 +11,16 @@
     <!ELEMENT AirQuality (#PCDATA)>
 
     <!-- Staff on duty -->
-    <!ELEMENT SecurityStaffOnDuty (StaffMember*)>
-    <!ELEMENT StaffMember (Name)>
-    <!ATTLIST StaffMember ID ID #REQUIRED   Type CDATA #REQUIRED>
-    <!ELEMENT Name (#PCDATA)>
+    <!ELEMENT SecurityStaffOnDuty (StaffRef*)>
+    <!ELEMENT StaffRef (#PCDATA)>
 
     <!-- Events -->
     <!ELEMENT SecurityEvents (SecurityEvent*)>
     <!ELEMENT SecurityEvent (Description, StaffAssigned)>
-    <!ATTLIST SecurityEvent ID ID #REQUIRED     Classification (Low | Medium | High) #REQUIRED>
+    <!ATTLIST SecurityEvent ID ID #REQUIRED Classification (Low | Medium | High) #REQUIRED>
     <!ELEMENT Description (#PCDATA)>
-    <!ELEMENT StaffAssigned (StaffRef+)>
-    <!ELEMENT StaffRef EMPTY>
-    <!ATTLIST StaffRef Ref IDREF #REQUIRED>
+    <!ELEMENT StaffAssigned (StaffRef*)>
+    <!ELEMENT StaffRef (#PCDATA)>
 ]>
 
 
@@ -40,16 +37,9 @@
         </AirQuality>
     </SensorStatus>
     <SecurityStaffOnDuty>
-        <StaffMember ID = "Staff_001" Type = "Security Guard">
-            <Name>
-                James Waldron
-            </Name>
-        </StaffMember>
-        <StaffMember ID = "Staff_002" Type = "Security Guard">
-            <Name>
-                John Bogdown
-            </Name>
-        </StaffMember>
+        <StaffRef>
+            STAFF002
+        </StaffRef>
     </SecurityStaffOnDuty>
     <SecurityEvents>
         <SecurityEvent ID = "SECEV_001" Classification = "Low">
@@ -57,11 +47,9 @@
                 Movement detected in alarmed area by motion sensor LGF001
             </Description>
             <StaffAssigned>
-                <StaffMember ID = "Staff_002" Type = "Security Guard">
-                    <Name>
-                        John Bogdown
-                    </Name>
-                </StaffMember>
+                <StaffRef>
+                    STAFF002
+                </StaffRef>
             </StaffAssigned>
         </SecurityEvent>
     </SecurityEvents>
