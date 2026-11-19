@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE Artists[
+    <!ELEMENT Artists (Artist+)>
+    <!ELEMENT Artist (Name,Birthdate?,Nationality*,ArtworkRef*)>
+    <!ATTLIST Artist ID ID #REQUIRED>
+    <!ELEMENT Name (#PCDATA)>
+    <!ELEMENT Birthdate (DateTime?)>
+    <!ELEMENT Nationality (#PCDATA)>
+    <!ELEMENT ArtworkRef (#PCDATA)>
+   
+    <!ELEMENT DateTime (Date?)>
+    <!ELEMENT Date (Year, Month?, Day?)>
+    <!ELEMENT Year (#PCDATA)>
+    <!ELEMENT Month (#PCDATA)>
+    <!ELEMENT Day (#PCDATA)>
+]>
+
+<Artists>
+    <Artist ID="ARTIST_001">
+        <Name>Jeremiah Jebediah</Name>
+        <Birthdate>
+            <DateTime>
+                <Date>
+                    <Year>1985</Year>
+                    <Month>02</Month>
+                    <Day>02</Day>
+                </Date>
+            </DateTime>
+        </Birthdate>
+        <Nationality>Swiss</Nationality>
+        <ArtworkRef>ART_001</ArtworkRef>
+    </Artist>
+
+    <Artist ID="ARTIST_002">
+        <Name>Meryl Streep</Name>
+        <Birthdate>
+            <DateTime>
+                <Date>
+                    <Year>1949</Year>
+                    <Month>06</Month>
+                    <Day>22</Day>
+                </Date>
+            </DateTime>
+        </Birthdate>
+        <Nationality>American</Nationality>
+        <ArtworkRef>ART_002</ArtworkRef>
+    </Artist>
+</Artists>
