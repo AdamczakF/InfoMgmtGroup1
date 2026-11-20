@@ -2,36 +2,27 @@
 
 <!DOCTYPE Artworks [
     <!ELEMENT Artworks (Artwork+)>
-    <!ELEMENT Artwork (Name, Description,Value,DateOfCreation?,Record+)>
-    <!ATTLIST Artwork ID ID #REQUIRED   ArtistRef CDATA #REQUIRED    Type (Photograph | Painting | Sculpture | Other) #REQUIRED>
+    <!ELEMENT Artwork (Name, Description,Value,DateOfCreation?,Record)>
+    <!ATTLIST Artwork ID ID #REQUIRED   ArtistRef CDATA #REQUIRED Type ( Photograph | Painting | Sculpture | Other) #REQUIRED>
     <!ELEMENT Name (#PCDATA)>
     <!ELEMENT Description (#PCDATA)>
     <!ELEMENT Value (#PCDATA)>
-    <!ELEMENT DateOfCreation (DateTime?)>
+    <!ELEMENT DateOfCreation (Date?)>
 
-    <!ELEMENT DateTime (Date?)>
     <!ELEMENT Date (Year, Month?, Day?)>
     <!ELEMENT Year (#PCDATA)>
     <!ELEMENT Month (#PCDATA)>
     <!ELEMENT Day (#PCDATA)>
    
-    <!ELEMENT Record (Private | Public)>
-    <!ELEMENT Private (Event)>
-    <!ELEMENT Public (Event)>
-    <!ELEMENT Event (StaffAssigned*,Transaction?)>
-    <!ATTLIST Event Type (Purchase | Restoration) #REQUIRED>
+    <!ELEMENT Record (Public*, Private*)>
+    <!ELEMENT Public (Event*)>
+    <!ELEMENT Private (Event*)>
+   
+    <!ELEMENT Event (StaffAssigned?)>
+    <!ATTLIST Event Type (Purchase | Restoration) #REQUIRED Transaction CDATA #IMPLIED>
 
-    <!ELEMENT StaffAssigned (StaffMember?)>
-    <!ELEMENT StaffMember (Name)>
-    <!ATTLIST StaffMember ID CDATA #REQUIRED 
-        Type (Expert | SecurityGuard | TourGuide) #REQUIRED>
-    
-    <!ELEMENT Transaction (MethodOfPayment?, Amount?)>
-    <!ATTLIST Transaction ID CDATA #REQUIRED>
-    <!ELEMENT MethodOfPayment (#PCDATA)>
-    <!ELEMENT Amount (#PCDATA)>
-    
-
+    <!ELEMENT StaffAssigned (StaffRef*)>
+    <!ELEMENT StaffRef (#PCDATA)>
 ]>
 
 
@@ -48,41 +39,23 @@
             10
         </Value>
         <DateOfCreation>
-            <DateTime>
-                <Date>
-                    <Year>2002</Year>
-                    <Month>09</Month>
-                    <Day>25</Day>
-                </Date>
-            </DateTime>
+            <Date>
+                <Year>2002</Year>
+                <Month>09</Month>
+                <Day>25</Day>
+            </Date>
         </DateOfCreation>
         <Record>
-            <Private>
-                <Event Type = "Purchase">
-                    <StaffAssigned/>
-                    <Transaction ID = "TRANS_001">
-                        <MethodOfPayment>
-                            Debit Card
-                        </MethodOfPayment>
-                        <Amount>
-                            1000000
-                        </Amount>
-                    </Transaction>
+             <Public>
+                <Event Type = "Restoration">
+                    <StaffAssigned>
+                        <StaffRef>STAFF001</StaffRef>
+                    </StaffAssigned>
                 </Event>
+            </Public>   
+            <Private>
+                <Event Type = "Purchase" Transaction="TRANS_001"/>
             </Private>
-        </Record>
-        <Record>
-            <Public>
-            <Event Type = "Restoration">
-                <StaffAssigned>
-                    <StaffMember ID = "STAFF001" Type = "Expert">
-                        <Name>
-                            James Waldron
-                        </Name>
-                    </StaffMember>
-                </StaffAssigned>
-            </Event>
-            </Public>    
         </Record>
     </Artwork>
     <Artwork ID = "ART_002" ArtistRef = "ARTIST_002" Type = "Sculpture">
@@ -96,27 +69,15 @@
             5000000
         </Value>
         <DateOfCreation>
-            <DateTime>
-                <Date>
-                    <Year>2025</Year>
-                    <Month>11</Month>
-                    <Day>09</Day>
-                </Date>
-            </DateTime>
+            <Date>
+                <Year>2025</Year>
+                <Month>11</Month>
+                <Day>09</Day>
+            </Date>
         </DateOfCreation>
         <Record>
             <Private>
-                <Event Type = "Purchase">
-                    <StaffAssigned/>
-                    <Transaction ID = "TRANS_301">
-                        <MethodOfPayment>
-                            Bank Transfer
-                        </MethodOfPayment>
-                        <Amount>
-                            5000000
-                        </Amount>
-                    </Transaction>
-                </Event>
+                <Event Type = "Purchase" Transaction="TRANS_002"/>
             </Private>
         </Record>
     </Artwork>
