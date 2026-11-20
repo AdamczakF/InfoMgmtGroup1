@@ -1,194 +1,82 @@
-<!--Things to change: Date, and Inheritance -->
-
-<?xml version = "1.0"?>
-
+<?xml version="1.0"?>
 
 <!DOCTYPE Bookings [
-    <!ELEMENT Bookings (EventBookings*,Tours*)>
-    <!ELEMENT EventBookings (EventBooking*)>
-  <!ELEMENT EventBooking (DateTime, Duration,NumberOfAttendees, BookedByEntityID, StaffAssigned, EventVenues, CourseID?)>
-    <!ELEMENT Tours (Tour*)>
-    <!ELEMENT Tour (DateTime, BookedByEntityIDTours, StaffAssigned)>
-    <!ATTLIST EventBooking BookingID ID #REQUIRED>
-    <!ATTLIST Tour BookingID ID #REQUIRED>
-
-    <!ELEMENT DateTime (Date,Time)>
-    <!ELEMENT Time (#PCDATA)>
+    <!-- Global elements -->
+    <!ELEMENT Bookings (Booking*)>
+    <!ATTLIST Booking ID ID #REQUIRED Type (EventBooking | Tour) #REQUIRED EntityRef CDATA #REQUIRED>
+    <!ELEMENT Booking (DateTime, EventBooking?, Tour?)>
+    <!ELEMENT DateTime (Date, Time)>
     <!ELEMENT Date (Year, Month, Day)>
     <!ELEMENT Year (#PCDATA)>
     <!ELEMENT Month (#PCDATA)>
     <!ELEMENT Day (#PCDATA)>
+    <!ELEMENT Time (#PCDATA)>
 
-
-    <!ELEMENT NumberOfAttendees (#PCDATA)>
+    <!-- EventBooking-specific elements -->
+    <!ELEMENT EventBooking (Duration, NumberOfAttendees, StaffAssigned)>
+    <!ATTLIST EventBooking VenueRef CDATA #REQUIRED CourseRef CDATA #IMPLIED>
     <!ELEMENT Duration (#PCDATA)>
-    <!ELEMENT BookedByEntityIDTours (EntityID+)>
-    <!ELEMENT EntityID (#PCDATA)>
+    <!ELEMENT NumberOfAttendees (#PCDATA)>
+    <!ELEMENT StaffAssigned (StaffRef*)>
+    <!ELEMENT StaffRef (#PCDATA)>
 
-    <!ELEMENT BookedByEntityID (#PCDATA)>
-    <!ELEMENT StaffAssigned (StaffMember*)>
-    <!ELEMENT StaffMember (Name)>
-    <!ATTLIST StaffMember ID CDATA #REQUIRED Type CDATA #REQUIRED>
-    <!ELEMENT Name (#PCDATA)>
-    <!ELEMENT EventVenues (EventVenue+)>
-    <!ELEMENT EventVenue (RoomName, Capacity)>
-    <!ATTLIST EventVenue ID CDATA #REQUIRED>
-    <!ELEMENT RoomName (#PCDATA)>
-    <!ELEMENT Capacity (#PCDATA)>
-    <!ELEMENT CourseID (#PCDATA)>
+    <!-- Tour-specific elements -->
+    <!ELEMENT Tour (Attendees)>
+    <!ATTLIST Tour StaffRef CDATA #REQUIRED>
+    <!ELEMENT Attendees (EntityRef+)>
+    <!ELEMENT EntityRef (#PCDATA)>
 ]>
 
 <Bookings>
-    <EventBookings>
-
-            <EventBooking BookingID="AB39">
-                    <DateTime>
-                        <Date>
-                                <Year>
-                                    2026
-                                </Year>
-                                <Month>
-                                    12
-                                </Month>
-                                <Day>
-                                    04
-                                </Day>
-                        </Date>
-                        <Time>
-                            0900
-                        </Time>
-                </DateTime>
-                    <Duration>1</Duration>
-                    <NumberOfAttendees>23</NumberOfAttendees>
-                    <BookedByEntityID>P23</BookedByEntityID>
-        <StaffAssigned>
-            <StaffMember ID = "Staff_004" Type = "Professor">
-                <Name>
-                    Michael Dukes
-                </Name>
-            </StaffMember>
-        </StaffAssigned>
-
-
-            <EventVenues>
-                <EventVenue ID="KINS001">
-                    <RoomName> Waldron Hall </RoomName>
-                    <Capacity> 100 </Capacity>
-                </EventVenue>
-                
-            </EventVenues>
-                <CourseID>ART005</CourseID>
-
-            </EventBooking>
-
-            <EventBooking BookingID="AB34">
-                    <DateTime>
-                        <Date>
-                                <Year>
-                                    2026
-                                </Year>
-                                <Month>
-                                    11
-                                </Month>
-                                <Day>
-                                    03
-                                </Day>
-                        </Date>
-                        <Time>
-                            0900
-                        </Time>
-                </DateTime>
-                    <Duration>1</Duration>
-                    <NumberOfAttendees>23</NumberOfAttendees>
-                    <BookedByEntityID>P23</BookedByEntityID>
-        <StaffAssigned>
-            <StaffMember ID = "Staff_003" Type = "Caterer">
-                <Name>
-                    Adam Doe
-                </Name>
-            </StaffMember>
-        </StaffAssigned>
-
-
-            <EventVenues>
-                <EventVenue ID="KINS001">
-                    <RoomName> Waldron Hall </RoomName>
-                    <Capacity> 100 </Capacity>
-                </EventVenue>
-                <EventVenue ID="KINS002">
-                    <RoomName> Savage Garden </RoomName>
-                    <Capacity> 25 </Capacity>
-                </EventVenue>
-            </EventVenues>
-
-
-            </EventBooking>
-     </EventBookings>
-
-	<Tours>
-            <Tour BookingID="AB040">
-                 <DateTime>
-                        <Date>
-                                <Year>
-                                    2026
-                                </Year>
-                                <Month>
-                                    12
-                                </Month>
-                                <Day>
-                                    05
-                                </Day>
-                        </Date>
-                        <Time>
-                            0900
-                        </Time>
-                </DateTime>
-                <BookedByEntityIDTours> 
-                    <EntityID>P023</EntityID>
-                    <EntityID>P045</EntityID>
-                    <EntityID>P067</EntityID>
-                    <EntityID>P6767</EntityID>
-                </BookedByEntityIDTours>
-                <StaffAssigned>
-            <StaffMember ID = "Staff_005" Type = "Tour Guide">
-                <Name>
-                    Emma D'Angelo
-                </Name>
-            </StaffMember>
-        </StaffAssigned>
-            </Tour>
-
-                       <Tour BookingID="AB041">
-                 <DateTime>
-                        <Date>
-                                <Year>
-                                    2026
-                                </Year>
-                                <Month>
-                                    12
-                                </Month>
-                                <Day>
-                                    06
-                                </Day>
-                        </Date>
-                        <Time>
-                            0900
-                        </Time>
-                </DateTime>
-                <BookedByEntityIDTours> 
-                    <EntityID>P0234</EntityID>
-                    <EntityID>P0445</EntityID>
-                    <EntityID>P0677</EntityID>
-                    <EntityID>P677</EntityID>
-                </BookedByEntityIDTours>
-                <StaffAssigned>
-            <StaffMember ID = "Staff_006" Type = "Tour Guide">
-                <Name>
-                    Ken Tiwari
-                </Name>
-            </StaffMember>
-        </StaffAssigned>
-            </Tour>
-	</Tours>
+    <Booking ID="AB039" Type="EventBooking" EntityRef="PER001">
+        <DateTime>
+            <Date>
+                <Year>2026</Year>
+                <Month>12</Month>
+                <Day>04</Day>
+            </Date>
+            <Time>0900</Time>
+        </DateTime>
+        <EventBooking VenueRef="VENUE001" CourseRef="COURSE001">
+            <Duration>1</Duration>
+            <NumberOfAttendees>23</NumberOfAttendees>
+            <StaffAssigned>
+                <StaffRef>STAFF001</StaffRef>
+            </StaffAssigned>
+        </EventBooking>
+    </Booking>
+    <Booking ID="AB034" Type="EventBooking" EntityRef="PER002">
+        <DateTime>
+            <Date>
+                <Year>2026</Year>
+                <Month>11</Month>
+                <Day>03</Day>
+            </Date>
+            <Time>0900</Time>
+        </DateTime>
+        <EventBooking VenueRef="VENUE001">
+            <Duration>1</Duration>
+            <NumberOfAttendees>23</NumberOfAttendees>
+            <StaffAssigned>
+                <StaffRef>STAFF001</StaffRef>
+            </StaffAssigned>
+        </EventBooking>
+    </Booking>
+    <Booking ID="AB040" Type="Tour" EntityRef="PER003">
+        <DateTime>
+            <Date>
+                <Year>2027</Year>
+                <Month>01</Month>
+                <Day>04</Day>
+            </Date>
+            <Time>0900</Time>
+        </DateTime>
+        <Tour StaffRef="STAFF003">
+            <Attendees>
+                <EntityRef>PER003</EntityRef>
+                <EntityRef>PER001</EntityRef>
+                <EntityRef>PER002</EntityRef>
+            </Attendees>
+        </Tour>
+    </Booking>
 </Bookings>
-

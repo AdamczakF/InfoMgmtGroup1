@@ -1,10 +1,10 @@
 <?xml version = "1.0"?>
 
-<!DOCTYPE Staff [
+<!DOCTYPE StaffMembers [
     <!-- Global elements-->
-    <!ELEMENT Staff (StaffMember*)>
-    <!ATTLIST StaffMember ID ID #REQUIRED Type (Expert | SecurityGuard | TourGuide) #REQUIRED>
-    <!ELEMENT StaffMember (DateOfBirth, Name, PayPerHour, WorkingOn?, WeeklyShifts?, Tours?)>
+    <!ELEMENT StaffMembers (Staff*)>
+    <!ATTLIST Staff ID ID #REQUIRED Type (Expert | SecurityGuard | TourGuide) #REQUIRED>
+    <!ELEMENT Staff (DateOfBirth, Name, Expert?, SecurityGuard?, TourGuide?)>
     <!ELEMENT DateOfBirth (Date)>
     <!ELEMENT Date (Year, Month, Day)>
     <!ELEMENT Year (#PCDATA)>
@@ -13,96 +13,85 @@
     <!ELEMENT Name (#PCDATA)>
     <!ELEMENT PayPerHour (#PCDATA)>
 
-    <!-- Expert-specific elements CHANGE WHEN ARTWORK IS DEFINED-->
-    <!ELEMENT WorkingOn (#PCDATA)>
+    <!-- Expert-specific elements -->
+    <!ELEMENT Expert (PayPerHour, WorkingOn)>
+    <!ELEMENT WorkingOn (ArtworkRef*)>
+    <!ELEMENT ArtworkRef (#PCDATA)>
 
     <!-- Security Guard-specific elements-->
+    <!ELEMENT SecurityGuard (PayPerHour, WeeklyShifts)>
     <!ELEMENT WeeklyShifts (Shift*)>
     <!ELEMENT Shift (StartTime, EndTime, Day)>
     <!ELEMENT StartTime (#PCDATA)>
     <!ELEMENT EndTime (#PCDATA)>
 
     <!-- Tour Guide-specific elements-->
-    <!ELEMENT Tours (Tour*)>
-    <!ELEMENT Tour (StartTime, EndTime, Capacity)>
-    <!ELEMENT Capacity (#PCDATA)>
+    <!ELEMENT TourGuide (PayPerHour, Tours)>
+    <!ELEMENT Tours (BookingRef*)>
+    <!ELEMENT BookingRef (#PCDATA)>
 
 ]>
 
 
-<Staff>
-    <StaffMember ID = "STAFF001" Type = "Expert">
+<StaffMembers>
+    <Staff ID = "STAFF001" Type = "Expert">
         <DateOfBirth>
             <Date>
-                <Year>
-                    2000
-                </Year>
-                <Month>
-                    11
-                </Month>
-                <Day>
-                    03
-                </Day>
+                <Year>2000</Year>
+                <Month>11</Month>
+                <Day>03</Day>
             </Date>
         </DateOfBirth>
         <Name>
             Jimmothy Waldone
         </Name>
-        <PayPerHour>
-            20.25
-        </PayPerHour>
-        <WorkingOn>
-            INSERT ARTWORKS HERE ONCE DEFINED
-        </WorkingOn>
-    </StaffMember>
+        <Expert>
+            <PayPerHour>
+                20.25
+            </PayPerHour>
+            <WorkingOn>
+                <ArtworkRef>ART002</ArtworkRef>
+            </WorkingOn>
+        </Expert>
+    </Staff>
 
-    <StaffMember ID = "STAFF002" Type = "SecurityGuard">
+    <Staff ID = "STAFF002" Type = "SecurityGuard">
         <DateOfBirth>
             <Date>
-                <Year>
-                    1980
-                </Year>
-                <Month>
-                    12
-                </Month>
-                <Day>
-                    25
-                </Day>
+                <Year>1980</Year>
+                <Month>12</Month>
+                <Day>25</Day>
             </Date>
         </DateOfBirth>
         <Name>
             Johnny Walrus
         </Name>
-        <PayPerHour>
-            17.76
-        </PayPerHour>
-        <WeeklyShifts>
-            <Shift>
-                <StartTime>
-                    900
-                </StartTime>
-                <EndTime>
-                    1700
-                </EndTime>
-                <Day>
-                    1
-                </Day>
-            </Shift>
-            <Shift>
-                <StartTime>
-                    800
-                </StartTime>
-                <EndTime>
-                    1600
-                </EndTime>
-                <Day>
-                    3
-                </Day>
-            </Shift>
-        </WeeklyShifts>
-    </StaffMember>
+        <SecurityGuard>
+            <PayPerHour>
+                17.76
+            </PayPerHour>
+            <WeeklyShifts>
+                <Shift>
+                    <StartTime>
+                        900
+                    </StartTime>
+                    <EndTime>
+                        1700
+                    </EndTime>
+                    <Day>
+                        1
+                    </Day>
+                </Shift>
+                <Shift>
+                    <StartTime>800</StartTime>
+                    <EndTime>1600</EndTime>
+                    <Day>3</Day>
+                </Shift>
+            </WeeklyShifts>
+        </SecurityGuard>
+    </Staff>
 
-    <StaffMember ID = "STAFF003" Type = "TourGuide">
+    <Staff ID = "STAFF003" Type = "TourGuide">
         <DateOfBirth>
             <Date>
                 <Year>
@@ -119,21 +108,13 @@
         <Name>
             Jim Welldon
         </Name>
-        <PayPerHour>
-            15.90
-        </PayPerHour>
-        <Tours>
-            <Tour>
-                <StartTime>
-                    900
-                </StartTime>
-                <EndTime>
-                    1700
-                </EndTime>
-                <Capacity>
-                    20
-                </Capacity>
-            </Tour>
-        </Tours>
-    </StaffMember>
-</Staff>
+        <TourGuide>
+            <PayPerHour>
+                15.90
+            </PayPerHour>
+            <Tours>
+                <BookingRef>AB040</BookingRef>
+            </Tours>
+        </TourGuide>
+    </Staff>
+</StaffMembers>

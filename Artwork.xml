@@ -1,43 +1,41 @@
 <?xml version="1.0"?>
 
 <!DOCTYPE Artworks [
-    <!ELEMENT Artworks (Artwork+)>
-    <!ELEMENT Artwork (Name, Description,Value,DateOfCreation?,Record)>
-    <!ATTLIST Artwork ID ID #REQUIRED   ArtistRef CDATA #REQUIRED Type ( Photograph | Painting | Sculpture | Other) #REQUIRED>
+    <!-- Global elements -->
+    <!ELEMENT Artworks (Artwork*)>
+    <!ATTLIST Artwork ID ID #REQUIRED ArtistRef CDATA #REQUIRED Type (Photograph | Painting | Sculpture | Other) #REQUIRED>
+    <!ELEMENT Artwork (Name, Description, Value, DateOfCreation?, Record)>
     <!ELEMENT Name (#PCDATA)>
     <!ELEMENT Description (#PCDATA)>
     <!ELEMENT Value (#PCDATA)>
-    <!ELEMENT DateOfCreation (Date?)>
-
-    <!ELEMENT Date (Year, Month?, Day?)>
+    <!ELEMENT DateOfCreation (Date)>
+    <!ELEMENT Date (Year, Month, Day)>
     <!ELEMENT Year (#PCDATA)>
     <!ELEMENT Month (#PCDATA)>
     <!ELEMENT Day (#PCDATA)>
-   
+
+    <!-- Record of events -->
     <!ELEMENT Record (Public*, Private*)>
     <!ELEMENT Public (Event*)>
     <!ELEMENT Private (Event*)>
-   
-    <!ELEMENT Event (StaffAssigned?)>
-    <!ATTLIST Event Type (Purchase | Restoration) #REQUIRED Transaction CDATA #IMPLIED>
+    <!ATTLIST Event Type (Purchase | Restoration) #REQUIRED>
+    <!ELEMENT Event (Purchase?, Restoration?)>
 
+    <!-- Purchase-specific elements -->
+    <!ELEMENT Purchase EMPTY>
+    <!ATTLIST Purchase TransactionRef CDATA #REQUIRED>
+
+    <!-- Restoration-specific elements -->
+    <!ELEMENT Restoration (StaffAssigned)>
     <!ELEMENT StaffAssigned (StaffRef*)>
     <!ELEMENT StaffRef (#PCDATA)>
 ]>
 
-
-
 <Artworks>
-    <Artwork ID = "ART_001" ArtistRef = "ARTIST_001" Type = "Painting">
-        <Name>
-            Still Life
-        </Name>
-        <Description>
-            Descriptively descriptive description
-        </Description>
-        <Value>
-            10
-        </Value>
+    <Artwork ID="ART001" ArtistRef="ARTIST001" Type="Painting">
+        <Name>Still Life</Name>
+        <Description>Descriptively descriptive description</Description>
+        <Value>10</Value>
         <DateOfCreation>
             <Date>
                 <Year>2002</Year>
@@ -46,28 +44,26 @@
             </Date>
         </DateOfCreation>
         <Record>
-             <Public>
-                <Event Type = "Restoration">
-                    <StaffAssigned>
-                        <StaffRef>STAFF001</StaffRef>
-                    </StaffAssigned>
+            <Public>
+                <Event Type="Restoration">
+                    <Restoration>
+                        <StaffAssigned>
+                            <StaffRef>STAFF001</StaffRef>
+                        </StaffAssigned>
+                    </Restoration>
                 </Event>
-            </Public>   
+            </Public>
             <Private>
-                <Event Type = "Purchase" Transaction="TRANS_001"/>
+                <Event Type="Purchase">
+                    <Purchase TransactionRef="EXP005"/>
+                </Event>
             </Private>
         </Record>
     </Artwork>
-    <Artwork ID = "ART_002" ArtistRef = "ARTIST_002" Type = "Sculpture">
-        <Name>
-            Bogged Down
-        </Name>
-        <Description>
-            A tale of the tragedy and despair of getting bogged down by James Waldron.
-        </Description>
-        <Value>
-            5000000
-        </Value>
+    <Artwork ID="ART002" ArtistRef="ARTIST002" Type="Sculpture">
+        <Name>Bogged Down</Name>
+        <Description>A tale of the tragedy and despair of getting bogged down by James Waldron.</Description>
+        <Value>5000000</Value>
         <DateOfCreation>
             <Date>
                 <Year>2025</Year>
@@ -77,8 +73,10 @@
         </DateOfCreation>
         <Record>
             <Private>
-                <Event Type = "Purchase" Transaction="TRANS_002"/>
+                <Event Type="Purchase">
+                    <Purchase TransactionRef="EXP006"/>
+                </Event>
             </Private>
         </Record>
     </Artwork>
-  </Artworks>
+</Artworks>

@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE OfflineCourses [
+    <!ELEMENT OfflineCourses (OfflineCourse*)>
+    <!ATTLIST OfflineCourse ID ID #REQUIRED VenueRef CDATA #REQUIRED>
+    <!ELEMENT OfflineCourse (Name, Cost, HasExam, Credits, Enrolled)>
+    <!ELEMENT Name (#PCDATA)>
+    <!ELEMENT Cost (#PCDATA)>
+    <!ELEMENT HasExam (#PCDATA)>
+    <!ELEMENT Credits (#PCDATA)>
+    <!ELEMENT Enrolled (EntityRef*)>
+    <!ELEMENT EntityRef (#PCDATA)>
+]>
+
+<OfflineCourses>
+    <OfflineCourse ID="COURSE001" VenueRef="VENUE001">
+        <Name>Introduction to Still Life Painting</Name>
+        <Cost>120.00</Cost>
+        <HasExam>false</HasExam>
+        <Credits>5</Credits>
+        <Enrolled>
+            <EntityRef>PER001</EntityRef>
+            <EntityRef>PER004</EntityRef>
+        </Enrolled>
+    </OfflineCourse>
+    <OfflineCourse ID="COURSE002" VenueRef="VENUE003">
+        <Name>Sculpture Conservation Techniques</Name>
+        <Cost>250.00</Cost>
+        <HasExam>true</HasExam>
+        <Credits>10</Credits>
+        <Enrolled>
+            <EntityRef>PER003</EntityRef>
+            <EntityRef>ORG003</EntityRef>
+        </Enrolled>
+    </OfflineCourse>
+</OfflineCourses>
