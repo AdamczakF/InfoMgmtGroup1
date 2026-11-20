@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE Entities [
+    <!-- Global elements -->
+    <!ELEMENT Entities (Entity*)>
+    <!ATTLIST Entity ID ID #REQUIRED Type (Person | Organisation) #REQUIRED>
+    <!ELEMENT Entity (Name, Email, Bookings, Person?, Organisation?)>
+    <!ELEMENT Name (#PCDATA)>
+    <!ELEMENT Email (#PCDATA)>
+    <!ELEMENT Bookings (BookingRef*)>
+    <!ELEMENT BookingRef (#PCDATA)>
+
+    <!-- Person-specific elements -->
+    <!ELEMENT Person (DateOfBirth, IsMember)>
+    <!ELEMENT DateOfBirth (Date)>
+    <!ELEMENT Date (Year, Month, Day)>
+    <!ELEMENT Year (#PCDATA)>
+    <!ELEMENT Month (#PCDATA)>
+    <!ELEMENT Day (#PCDATA)>
+    <!ELEMENT IsMember (#PCDATA)>
+
+    <!-- Organisation-specific elements -->
+    <!ELEMENT Organisation (OrgType, IsPartner)>
+    <!ELEMENT OrgType (#PCDATA)>
+    <!ELEMENT IsPartner (#PCDATA)>
+]>
+
+<Entities>
+    <Entity ID="ORG001" Type="Organisation">
+        <Name>Bank of Ireland</Name>
+        <Email>darragh.oneill@boi.com</Email>
+        <Bookings/>
+        <Organisation>
+            <OrgType>Corporate</OrgType>
+            <IsPartner>true</IsPartner>
+        </Organisation>
+    </Entity>
+    <Entity ID="ORG002" Type="Organisation">
+        <Name>Dublin City Council</Name>
+        <Email>artsoffice@dublincity.ie</Email>
+        <Bookings/>
+        <Organisation>
+            <OrgType>Public Body</OrgType>
+            <IsPartner>true</IsPartner>
+        </Organisation>
+    </Entity>
+    <Entity ID="ORG003" Type="Organisation">
+        <Name>Trinity College Dublin</Name>
+        <Email>Trinity.Communications@tcd.ie</Email>
+        <Bookings/>
+        <Organisation>
+            <OrgType>University</OrgType>
+            <IsPartner>false</IsPartner>
+        </Organisation>
+    </Entity>
+    <Entity ID="ORG004" Type="Organisation">
+        <Name>Arts Council of Ireland</Name>
+        <Email>reception@artscouncil.ie</Email>
+        <Bookings/>
+        <Organisation>
+            <OrgType>Government Body</OrgType>
+            <IsPartner>true</IsPartner>
+        </Organisation>
+    </Entity>
+    <Entity ID="PER001" Type="Person">
+        <Name>Mary O'Brien</Name>
+        <Email>maryobrien@gmail.com</Email>
+        <Bookings>
+            <BookingRef>AB039</BookingRef>
+        </Bookings>
+        <Person>
+            <DateOfBirth>
+                <Date>
+                    <Year>1961</Year>
+                    <Month>03</Month>
+                    <Day>14</Day>
+                </Date>
+            </DateOfBirth>
+            <IsMember>true</IsMember>
+        </Person>
+    </Entity>
+    <Entity ID="PER002" Type="Person">
+        <Name>John Burns</Name>
+        <Email>jburns@outlook.com</Email>
+        <Bookings>
+            <BookingRef>AB034</BookingRef>
+        </Bookings>
+        <Person>
+            <DateOfBirth>
+                <Date>
+                    <Year>1995</Year>
+                    <Month>09</Month>
+                    <Day>02</Day>
+                </Date>
+            </DateOfBirth>
+            <IsMember>false</IsMember>
+        </Person>
+    </Entity>
+    <Entity ID="PER003" Type="Person">
+        <Name>Aoife Fitzgerald</Name>
+        <Email>aoife.fitzgerald@yahoo.ie</Email>
+        <Bookings>
+            <BookingRef>AB040</BookingRef>
+        </Bookings>
+        <Person>
+            <DateOfBirth>
+                <Date>
+                    <Year>1978</Year>
+                    <Month>11</Month>
+                    <Day>27</Day>
+                </Date>
+            </DateOfBirth>
+            <IsMember>true</IsMember>
+        </Person>
+    </Entity>
+    <Entity ID="PER004" Type="Person">
+        <Name>Subhojit Bardhan</Name>
+        <Email>bardhans@tcd.ie</Email>
+        <Bookings/>
+        <Person>
+            <DateOfBirth>
+                <Date>
+                    <Year>2006</Year>
+                    <Month>06</Month>
+                    <Day>08</Day>
+                </Date>
+            </DateOfBirth>
+            <IsMember>false</IsMember>
+        </Person>
+    </Entity>
+</Entities>

@@ -3,13 +3,14 @@
 <!DOCTYPE EventVenues [
     <!ELEMENT EventVenues (EventVenue+)>
     <!ELEMENT EventVenue (RoomName, Capacity, VenuePrice?, UnavailableTimes)>
-    <!ATTLIST EventVenue ID CDATA #REQUIRED>
+    <!ATTLIST EventVenue ID ID #REQUIRED>
     <!ELEMENT RoomName (#PCDATA)>
     <!ELEMENT Capacity (#PCDATA)>
     <!ELEMENT VenuePrice (#PCDATA)>
 
     <!ELEMENT UnavailableTimes (UnavailableTime*)>
-    <!ELEMENT UnavailableTime (DateTime, Duration, Reason, BookingRef?)>
+    <!ELEMENT UnavailableTime (DateTime, Duration, Reason)>
+    <!ATTLIST UnavailableTime BookingRef CDATA #IMPLIED>
     <!ELEMENT DateTime (Date, Time)>
     <!ELEMENT Time (#PCDATA)>
     <!ELEMENT Date (Year, Month, Day)>
@@ -18,15 +19,14 @@
     <!ELEMENT Day (#PCDATA)>
     <!ELEMENT Duration (#PCDATA)>
     <!ELEMENT Reason (#PCDATA)>
-    <!ELEMENT BookingRef (#PCDATA)>
 ]>
 
 <EventVenues>
-    <EventVenue ID = "KINS001">
+    <EventVenue ID = "VENUE001">
         <RoomName>Waldron Hall</RoomName>
         <Capacity>100</Capacity>
         <UnavailableTimes>
-            <UnavailableTime>
+            <UnavailableTime BookingRef="AB034">
                 <DateTime>
                     <Date>
                         <Year>2026</Year>
@@ -37,9 +37,8 @@
                 </DateTime>
                 <Duration>1</Duration>
                 <Reason>Event booking</Reason>
-                <BookingRef>AB34</BookingRef>
             </UnavailableTime>
-            <UnavailableTime>
+            <UnavailableTime BookingRef="AB039">
                 <DateTime>
                     <Date>
                         <Year>2026</Year>
@@ -50,39 +49,24 @@
                 </DateTime>
                 <Duration>1</Duration>
                 <Reason>Event booking</Reason>
-                <BookingRef>AB39</BookingRef>
             </UnavailableTime>
         </UnavailableTimes>
     </EventVenue>
 
-    <EventVenue ID = "KINS002">
+    <EventVenue ID = "VENUE002">
         <RoomName>Savage Garden</RoomName>
         <Capacity>25</Capacity>
-        <UnavailableTimes>
-            <UnavailableTime>
-                <DateTime>
-                    <Date>
-                        <Year>2026</Year>
-                        <Month>11</Month>
-                        <Day>03</Day>
-                    </Date>
-                    <Time>0900</Time>
-                </DateTime>
-                <Duration>1</Duration>
-                <Reason>Event booking</Reason>
-                <BookingRef>AB34</BookingRef>
-            </UnavailableTime>
-        </UnavailableTimes>
+        <UnavailableTimes/>
     </EventVenue>
 
-    <EventVenue ID = "ROOM_LCR1">
+    <EventVenue ID = "VENUE003">
         <RoomName>Large Conference Room</RoomName>
         <Capacity>200</Capacity>
         <VenuePrice>200.00</VenuePrice>
         <UnavailableTimes/>
     </EventVenue>
 
-    <EventVenue ID = "ROOM_ATR1">
+    <EventVenue ID = "VENUE004">
         <RoomName>Atrium</RoomName>
         <Capacity>350</Capacity>
         <VenuePrice>450.00</VenuePrice>

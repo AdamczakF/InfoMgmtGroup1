@@ -20,7 +20,6 @@
     <!ATTLIST SecurityEvent ID ID #REQUIRED Classification (Low | Medium | High) #REQUIRED>
     <!ELEMENT Description (#PCDATA)>
     <!ELEMENT StaffAssigned (StaffRef*)>
-    <!ELEMENT StaffRef (#PCDATA)>
 ]>
 
 
@@ -37,19 +36,15 @@
         </AirQuality>
     </SensorStatus>
     <SecurityStaffOnDuty>
-        <StaffRef>
-            STAFF002
-        </StaffRef>
+        <StaffRef>STAFF002</StaffRef>
     </SecurityStaffOnDuty>
     <SecurityEvents>
-        <SecurityEvent ID = "SECEV_001" Classification = "Low">
+        <SecurityEvent ID = "SECEV001" Classification = "Low">
             <Description>
                 Movement detected in alarmed area by motion sensor LGF001
             </Description>
             <StaffAssigned>
-                <StaffRef>
-                    STAFF002
-                </StaffRef>
+                <StaffRef>STAFF002</StaffRef>
             </StaffAssigned>
         </SecurityEvent>
     </SecurityEvents>

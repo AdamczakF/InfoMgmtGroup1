@@ -1,45 +1,127 @@
-<?xml version = "1.0"?>
+<?xml version="1.0"?>
 
 <!DOCTYPE Transactions [
+    <!-- Global elements -->
     <!ELEMENT Transactions (Transaction*)>
-    <!ELEMENT Transaction (methodOfPayment, amount)>
-    <!ATTLIST Transaction ID ID #REQUIRED>
-    <!ELEMENT methodOfPayment (#PCDATA)>
-    <!ELEMENT amount (#PCDATA)>
+    <!ATTLIST Transaction ID ID #REQUIRED Type (Income | Expense) #REQUIRED>
+    <!ELEMENT Transaction (MethodOfPayment, Amount, Income?, Expense?)>
+    <!ELEMENT MethodOfPayment (#PCDATA)>
+    <!ELEMENT Amount (#PCDATA)>
+
+    <!-- Income-specific elements -->
+    <!ELEMENT Income (IsDonation, IsProfit)>
+    <!ATTLIST Income EntityRef CDATA #REQUIRED>
+    <!ELEMENT IsDonation (#PCDATA)>
+    <!ELEMENT IsProfit (#PCDATA)>
+
+    <!-- Expense-specific elements -->
+    <!ELEMENT Expense (Name, Reason?)>
+    <!ELEMENT Name (#PCDATA)>
+    <!ELEMENT Reason (#PCDATA)>
 ]>
 
-
 <Transactions>
-    <Transaction ID = "TRANS_001">
-        <methodOfPayment>
-            Debit Card
-        </methodOfPayment>
-        <DateTime>
-            <Date>
-                <Year>
-                    2026
-                </Year>
-                <Month>
-                    11
-                </Month>
-                <Day>
-                    03
-                </Day>
-            </Date>
-            <Time>
-                0900
-            </Time>
-        </DateTime>
-        <amount>
-            24.56
-        </amount>
+    <Transaction ID="EXP001" Type="Expense">
+        <MethodOfPayment>Bank Transfer</MethodOfPayment>
+        <Amount>8500.00</Amount>
+        <Expense>
+            <Name>Painting Restoration</Name>
+            <Reason>Conservation work for Mona Fitzgerald</Reason>
+        </Expense>
     </Transaction>
-    <Transaction ID = "TRANS_002">
-        <methodOfPayment>
-            Cash
-        </methodOfPayment>
-        <amount>
-            34
-        </amount>
+    <Transaction ID="EXP002" Type="Expense">
+        <MethodOfPayment>Direct Debit</MethodOfPayment>
+        <Amount>3200.00</Amount>
+        <Expense>
+            <Name>Electricity Bill</Name>
+            <Reason>Monthly bill</Reason>
+        </Expense>
+    </Transaction>
+    <Transaction ID="EXP003" Type="Expense">
+        <MethodOfPayment>Card</MethodOfPayment>
+        <Amount>1450.00</Amount>
+        <Expense>
+            <Name>Security Sensor Replacement</Name>
+        </Expense>
+    </Transaction>
+    <Transaction ID="EXP004" Type="Expense">
+        <MethodOfPayment>Bank Transfer</MethodOfPayment>
+        <Amount>12000.00</Amount>
+        <Expense>
+            <Name>Artist Fee</Name>
+            <Reason>Payment to artist for an exhibition</Reason>
+        </Expense>
+    </Transaction>
+    <Transaction ID="EXP005" Type="Expense">
+        <MethodOfPayment>Bank Transfer</MethodOfPayment>
+        <Amount>10.00</Amount>
+        <Expense>
+            <Name>Artwork Purchase</Name>
+            <Reason>Acquisition of Still Life (ART001)</Reason>
+        </Expense>
+    </Transaction>
+    <Transaction ID="EXP006" Type="Expense">
+        <MethodOfPayment>Bank Transfer</MethodOfPayment>
+        <Amount>5000000.00</Amount>
+        <Expense>
+            <Name>Artwork Purchase</Name>
+            <Reason>Acquisition of Bogged Down (ART002)</Reason>
+        </Expense>
+    </Transaction>
+    <Transaction ID="INC001" Type="Income">
+        <MethodOfPayment>Bank Transfer</MethodOfPayment>
+        <Amount>50000.00</Amount>
+        <Income EntityRef="ORG001">
+            <IsDonation>true</IsDonation>
+            <IsProfit>false</IsProfit>
+        </Income>
+    </Transaction>
+    <Transaction ID="INC002" Type="Income">
+        <MethodOfPayment>Bank Transfer</MethodOfPayment>
+        <Amount>40000.00</Amount>
+        <Income EntityRef="ORG002">
+            <IsDonation>true</IsDonation>
+            <IsProfit>false</IsProfit>
+        </Income>
+    </Transaction>
+    <Transaction ID="INC003" Type="Income">
+        <MethodOfPayment>Card</MethodOfPayment>
+        <Amount>1200.00</Amount>
+        <Income EntityRef="ORG003">
+            <IsDonation>false</IsDonation>
+            <IsProfit>true</IsProfit>
+        </Income>
+    </Transaction>
+    <Transaction ID="INC005" Type="Income">
+        <MethodOfPayment>Bank Transfer</MethodOfPayment>
+        <Amount>100000.00</Amount>
+        <Income EntityRef="ORG004">
+            <IsDonation>true</IsDonation>
+            <IsProfit>false</IsProfit>
+        </Income>
+    </Transaction>
+    <Transaction ID="INC006" Type="Income">
+        <MethodOfPayment>Card</MethodOfPayment>
+        <Amount>500.00</Amount>
+        <Income EntityRef="PER001">
+            <IsDonation>true</IsDonation>
+            <IsProfit>false</IsProfit>
+        </Income>
+    </Transaction>
+    <Transaction ID="INC007" Type="Income">
+        <MethodOfPayment>Card</MethodOfPayment>
+        <Amount>25.00</Amount>
+        <Income EntityRef="PER002">
+            <IsDonation>false</IsDonation>
+            <IsProfit>true</IsProfit>
+        </Income>
+    </Transaction>
+    <Transaction ID="INC008" Type="Income">
+        <MethodOfPayment>Card</MethodOfPayment>
+        <Amount>250.00</Amount>
+        <Income EntityRef="PER003">
+            <IsDonation>true</IsDonation>
+            <IsProfit>false</IsProfit>
+        </Income>
     </Transaction>
 </Transactions>

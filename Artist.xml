@@ -1,49 +1,51 @@
 <?xml version="1.0"?>
 
-<!DOCTYPE Artists[
-    <!ELEMENT Artists (Artist+)>
-    <!ELEMENT Artist (Name, Birthdate?, Nationality*, ArtworkReferences?)>
+<!DOCTYPE Artists [
+    <!ELEMENT Artists (Artist*)>
     <!ATTLIST Artist ID ID #REQUIRED>
+    <!ELEMENT Artist (Name, DateOfBirth?, Nationality*, Commission, ArtworkReferences?)>
     <!ELEMENT Name (#PCDATA)>
-    <!ELEMENT Birthdate (Date?)>
-    <!ELEMENT Nationality (#PCDATA)>
-    <!ELEMENT ArtworkReferences (ArtworkRef*)>
-    <!ELEMENT ArtworkRef (#PCDATA)>
-   
-    <!ELEMENT Date (Year, Month?, Day?)>
+    <!ELEMENT DateOfBirth (Date)>
+    <!ELEMENT Date (Year, Month, Day)>
     <!ELEMENT Year (#PCDATA)>
     <!ELEMENT Month (#PCDATA)>
     <!ELEMENT Day (#PCDATA)>
+    <!ELEMENT Nationality (#PCDATA)>
+    <!ELEMENT Commission (#PCDATA)>
+    <!ELEMENT ArtworkReferences (ArtworkRef*)>
+    <!ELEMENT ArtworkRef (#PCDATA)>
 ]>
 
 <Artists>
-    <Artist ID="ARTIST_001">
+    <Artist ID="ARTIST001">
         <Name>Jeremiah Jebediah</Name>
-        <Birthdate>
+        <DateOfBirth>
             <Date>
                 <Year>1985</Year>
                 <Month>02</Month>
                 <Day>02</Day>
             </Date>
-        </Birthdate>
+        </DateOfBirth>
         <Nationality>Swiss</Nationality>
+        <Commission>15</Commission>
         <ArtworkReferences>
-            <ArtworkRef>ART_001</ArtworkRef>
+            <ArtworkRef>ART001</ArtworkRef>
         </ArtworkReferences>
     </Artist>
 
-    <Artist ID="ARTIST_002">
+    <Artist ID="ARTIST002">
         <Name>Meryl Streep</Name>
-        <Birthdate>
+        <DateOfBirth>
             <Date>
                 <Year>1949</Year>
                 <Month>06</Month>
                 <Day>22</Day>
             </Date>
-        </Birthdate>
+        </DateOfBirth>
         <Nationality>American</Nationality>
+        <Commission>20</Commission>
         <ArtworkReferences>
-            <ArtworkRef>ART_002</ArtworkRef>
+            <ArtworkRef>ART002</ArtworkRef>
         </ArtworkReferences>
     </Artist>
 </Artists>
