@@ -25,24 +25,16 @@
 
 <SecuritySystem SystemStatus = "EventsActive">
     <SensorStatus>
-        <Humidity>
-            12 g / m^3
-        </Humidity>
-        <Temperature>
-            26 Celcius
-        </Temperature>
-        <AirQuality>
-            5 ug / m^3
-        </AirQuality>
+        <Humidity>12 g / m^3</Humidity>
+        <Temperature>26 Celcius</Temperature>
+        <AirQuality>5 ug / m^3</AirQuality>
     </SensorStatus>
     <SecurityStaffOnDuty>
         <StaffRef>STAFF002</StaffRef>
     </SecurityStaffOnDuty>
     <SecurityEvents>
         <SecurityEvent ID = "SECEV001" Classification = "Low">
-            <Description>
-                Movement detected in alarmed area by motion sensor LGF001
-            </Description>
+            <Description>Movement detected in alarmed area by motion sensor LGF001</Description>
             <StaffAssigned>
                 <StaffRef>STAFF002</StaffRef>
             </StaffAssigned>
