@@ -7,8 +7,12 @@ declare function local:transactionRecord($ref) as element()? {
     where exists($t) and $t/@Type = "Expense"
     
     return
-        <Transaction Ref "{$ref}" Method= "{$t/MethodOfPayment}" Amount="{$t/Amount}">
-        {$t/Expense/Reason}
+        <Transaction Amount="{$t/Amount}" MethodOfPayment="{$t/MethodOfPayment}" >
+   
+         
+               {$ref}
+              {$t/Expense/Reason}
+        
         </Transaction>
 };
 
