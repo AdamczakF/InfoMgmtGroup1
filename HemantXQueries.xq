@@ -42,25 +42,47 @@ declare function local:transactionRecord($ref) as element()? {
 // protected as they are considered to have sensitive information.:)
 
 let $artistID := "ARTIST001"
+let $internal := true()
+let $staff := doc("/Users/filipadamczak/TCD Coursework/TCD Notes/InfoMgmtGroup1/Staff.xml")/StaffMembers/Staff
 
-return 
-for $artist in doc("Artist.xml")/Artists/Artist[@ID = $artistID]
+
+for $artist in doc("/Users/filipadamczak/TCD Coursework/TCD Notes/InfoMgmtGroup1/Artist.xml")/Artists/Artist[@ID = $artistID]
 return
-<ArtistDB ID="{$artist/@ID}">{
-    $artist/Name,
+<Artist ID="{$artist/@ID}">
+{
+  $artist/Name,
 
-    for $a in doc("Artwork.xml")/Artworks/Artwork
-    where $a/ArtistRef = $artist/@ID
-        and $a/Record/Public
-    return
-        <Artwork ID="{$a/@ID}" Type="{$a/@Type}">
-            {$a/Name}
-            {$a/DateOfCreation}
-            <History>{
-                for $e in $a/Record/Public/Event
-                return <Event Type="{$e/@Type}"/>
-            }
-             </History>
-        </Artwork>
+  for $artwork in doc("/Users/filipadamczak/TCD Coursework/TCD Notes/InfoMgmtGroup1/Artwork.xml")/Artworks/Artwork
+  where $artwork/@ArtistRef = $artist/@ID 
+  return
+    <Artwork ID="{$artwork/@ID}" Type="{$artwork/@Type}">
+      {$artwork/Name}
+      {$artwork/DateOfCreation}
+      <History>
+        {if($internal)
+        then
+          for $event in $artwork/Record/Private/Event
+          return 
+            <Event Type="{$event/@Type}">
+            </Event>
+        }
+        {for $event in $artwork/Record/Public/Event
+          return
+            <Event Type="{$event/@Type}">
+              {if($internal)
+              then 
+                <StaffAssigned>
+                  {for $s in $staff where $s/@ID = $event//StaffRef
+                  return
+                    <Staff ID = "{$s/@ID}" Type = "{$s/@Type}">
+                      {$s/Name}
+                    </Staff>
+                  }
+                </StaffAssigned>
+              }
+            </Event>
+        }
+      </History>
+    </Artwork>
 }
-</ArtistDB>
+</Artist>
