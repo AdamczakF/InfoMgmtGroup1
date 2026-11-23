@@ -3,23 +3,23 @@
 
 (://Finds the matching transaction ID belong to a transaction in an artworks record:)
 declare function local:transactionRecord($ref) as element()? {
-    let $t := doc("Transaction.xml")/Transactions/Transaction[@ID = $ref]
+  let $t := doc("/Users/filipadamczak/TCD Coursework/TCD Notes/InfoMgmtGroup1/Transaction.xml")/Transactions/Transaction[@ID = $ref]
     where exists($t) and $t/@Type = "Expense"
     
     return
-        <Transaction Amount="{$t/Amount}" MethodOfPayment="{$t/MethodOfPayment}" >
-   
-         
-               {$ref}
-              {$t/Expense/Reason}
-        
-        </Transaction>
+      <Transaction Amount="{$t/Amount}" MethodOfPayment="{$t/MethodOfPayment}" >
+        {$ref}
+        {$t/Expense/Reason}
+      </Transaction>
 };
 
-<Artworks>{
-  for $a in doc("Artwork.xml")/Artworks/Artwork
-  let $artist := doc("Artist.xml")/Artists/Artist[@ID = $a/@ArtistRef]
-  where exists($artist)
+<Artworks>
+{
+  let $searchID := "null"
+  
+  for $a in doc("/Users/filipadamczak/TCD Coursework/TCD Notes/InfoMgmtGroup1/Artwork.xml")/Artworks/Artwork
+  let $artist := doc("/Users/filipadamczak/TCD Coursework/TCD Notes/InfoMgmtGroup1/Artist.xml")/Artists/Artist[@ID = $a/@ArtistRef]
+  where exists($artist) and ($searchID = $a/@ID or $searchID = "null")
   return
     <Artwork ID="{$a/@ID}" Type="{$a/@Type}">
       {$a/Name}
@@ -30,11 +30,13 @@ declare function local:transactionRecord($ref) as element()? {
         {$artist/Nationality}
         {$artist/Commission}
       </Artist>
-      <TransactionRecord>{
-        for $p in $a/Record/Private/Event/Purchase
-        return local:transactionRecord($p/@TransactionRef)
-      }</TransactionRecord>
-    </Artwork>
+        <TransactionRecord>
+        {
+          for $p in $a/Record/Private/Event/Purchase
+          return local:transactionRecord($p/@TransactionRef)
+        }
+        </TransactionRecord>
+      </Artwork>
 } 
 </Artworks>
 
