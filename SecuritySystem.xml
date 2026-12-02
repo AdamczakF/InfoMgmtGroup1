@@ -2,7 +2,7 @@
 
 <!DOCTYPE SecuritySystem [
     <!ELEMENT SecuritySystem (SensorStatus, SecurityStaffOnDuty, SecurityEvents)>
-    <!ATTLIST SecuritySystem SystemStatus (Normal | EventsActive | Emergency) #REQUIRED>
+    <!ATTLIST SecuritySystem SystemStatus (Normal | EventsActive | Emergency) #REQUIRED> <!-- The system must have a defined status-->
 
     <!-- Sensors -->
     <!ELEMENT SensorStatus (Humidity, Temperature, AirQuality)>
@@ -11,34 +11,37 @@
     <!ELEMENT AirQuality (#PCDATA)>
 
     <!-- Staff on duty -->
-    <!ELEMENT SecurityStaffOnDuty (StaffRef*)>
+    <!ELEMENT SecurityStaffOnDuty (StaffRef*)> <!-- No, one or many staff may be on duty -->
     <!ELEMENT StaffRef (#PCDATA)>
 
     <!-- Events -->
-    <!ELEMENT SecurityEvents (SecurityEvent*)>
+    <!ELEMENT SecurityEvents (SecurityEvent*)> <!-- No, one or many security events may be active -->
     <!ELEMENT SecurityEvent (Description, StaffAssigned)>
-    <!ATTLIST SecurityEvent ID ID #REQUIRED Classification (Low | Medium | High) #REQUIRED>
+    <!ATTLIST SecurityEvent ID ID #REQUIRED Classification (Low | Medium | High) #REQUIRED> <!-- The event must have a defined classification-->
     <!ELEMENT Description (#PCDATA)>
-    <!ELEMENT StaffAssigned (StaffRef*)>
+    <!ELEMENT StaffAssigned (StaffRef*)>  <!-- No, one or many staff may be assigned to the security event -->
 ]>
 
-
+<!-- Security system class. Provides information about the current system status -->
 <SecuritySystem SystemStatus = "EventsActive">
+    <!-- Active sensor readings -->
     <SensorStatus>
         <Humidity>12 g / m^3</Humidity>
         <Temperature>26 Celcius</Temperature>
         <AirQuality>5 ug / m^3</AirQuality>
     </SensorStatus>
+    <!-- A list of security staff on duty. Uses the reference standard to list staff without duplicating data -->
     <SecurityStaffOnDuty>
         <StaffRef>STAFF002</StaffRef>
     </SecurityStaffOnDuty>
+    <!-- A list of notable security events e.g. suspicious activity -->
     <SecurityEvents>
         <SecurityEvent ID = "SECEV001" Classification = "Low">
             <Description>Movement detected in alarmed area by motion sensor LGF001</Description>
+            <!-- A list of security staff assigned to the event. Uses the reference standard to list staff without duplicating data -->
             <StaffAssigned>
                 <StaffRef>STAFF002</StaffRef>
             </StaffAssigned>
         </SecurityEvent>
     </SecurityEvents>
-
 </SecuritySystem>

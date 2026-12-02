@@ -2,9 +2,9 @@
 
 <!DOCTYPE StaffMembers [
     <!-- Global elements-->
-    <!ELEMENT StaffMembers (Staff*)>
-    <!ATTLIST Staff ID ID #REQUIRED Type (Expert | SecurityGuard | TourGuide) #REQUIRED>
-    <!ELEMENT Staff (DateOfBirth, Name, Expert?, SecurityGuard?, TourGuide?)>
+    <!ELEMENT StaffMembers (Staff*)> <!-- The list of staff members may be empty or contain multiple staff-->
+    <!ATTLIST Staff ID ID #REQUIRED Type (Expert | SecurityGuard | TourGuide) #REQUIRED> <!-- Each staff member must have a unique ID and a defined type -->
+    <!ELEMENT Staff (DateOfBirth, Name, Expert?, SecurityGuard?, TourGuide?)> <!-- The list of staff members may be empty or contain multiple staff-->
     <!ELEMENT DateOfBirth (Date)>
     <!ELEMENT Date (Year, Month, Day)>
     <!ELEMENT Year (#PCDATA)>
@@ -15,27 +15,29 @@
 
     <!-- Expert-specific elements -->
     <!ELEMENT Expert (PayPerHour, WorkingOn)>
-    <!ELEMENT WorkingOn (ArtworkRef*)>
+    <!ELEMENT WorkingOn (ArtworkRef*)> <!-- An expert may be working on none, one or multiple artworks-->
     <!ELEMENT ArtworkRef (#PCDATA)>
 
     <!-- Security Guard-specific elements-->
     <!ELEMENT SecurityGuard (PayPerHour, WeeklyShifts)>
-    <!ELEMENT WeeklyShifts (Shift*)>
+    <!ELEMENT WeeklyShifts (Shift*)> <!-- An security guard may have no, one or multiple shifts-->
     <!ELEMENT Shift (StartTime, EndTime, Day)>
     <!ELEMENT StartTime (#PCDATA)>
     <!ELEMENT EndTime (#PCDATA)>
 
     <!-- Tour Guide-specific elements-->
     <!ELEMENT TourGuide (PayPerHour, Tours)>
-    <!ELEMENT Tours (BookingRef*)>
+    <!ELEMENT Tours (BookingRef*)> <!-- An security guard may have no, one or multiple tours-->
     <!ELEMENT BookingRef (#PCDATA)>
 
 ]>
 
-
+<!-- List of staff members. Provides information about staff working in the gallery -->
 <StaffMembers>
+    <!-- Individual staff member with ID and Type attributes -->
     <Staff ID = "STAFF001" Type = "Expert">
         <DateOfBirth>
+            <!-- Standardised Date format for the date of birth-->
             <Date>
                 <Year>2000</Year>
                 <Month>11</Month>
@@ -43,6 +45,7 @@
             </Date>
         </DateOfBirth>
         <Name>Jimmothy Waldone</Name>
+        <!-- Expert-specific elements-->
         <Expert>
             <PayPerHour>20.25</PayPerHour>
             <WorkingOn>
@@ -62,6 +65,7 @@
         <Name>Johnny Walrus</Name>
         <SecurityGuard>
             <PayPerHour>17.76</PayPerHour>
+            <!-- SecurityGuard-specific elements-->
             <WeeklyShifts>
                 <Shift>
                     <StartTime>900</StartTime>
@@ -88,6 +92,7 @@
         <Name>Jim Welldone</Name>
         <TourGuide>
             <PayPerHour>15.90</PayPerHour>
+            <!-- TourGuide-specific elements-->
             <Tours>
                 <BookingRef>AB040</BookingRef>
             </Tours>
