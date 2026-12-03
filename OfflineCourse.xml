@@ -1,13 +1,17 @@
 <?xml version="1.0"?>
-
+<!-- The courses that visitors can book and take offline. -->
 <!DOCTYPE OfflineCourses [
+    <!-- The OfflineCourses list is able to have no OfflineCourses or many OfflineCourses -->
     <!ELEMENT OfflineCourses (OfflineCourse*)>
+    <!-- Every offline course needs to have a venue. -->
     <!ATTLIST OfflineCourse ID ID #REQUIRED VenueRef CDATA #REQUIRED>
     <!ELEMENT OfflineCourse (Name, Cost, HasExam, Credits, Enrolled)>
+    <!-- The internal data of each venueref. -->
     <!ELEMENT Name (#PCDATA)>
     <!ELEMENT Cost (#PCDATA)>
     <!ELEMENT HasExam (#PCDATA)>
     <!ELEMENT Credits (#PCDATA)>
+    <!-- Either no entities or one entity or multiple entities. -->
     <!ELEMENT Enrolled (EntityRef*)>
     <!ELEMENT EntityRef (#PCDATA)>
 ]>

@@ -1,5 +1,5 @@
 <?xml version = "1.0"?>
-
+<!-- Each EventVenue can have an Unavailable Time, containing the exact date and time, duration the venue is unavailable, and the reason. -->
 <!DOCTYPE EventVenues [
     <!ELEMENT EventVenues (EventVenue+)>
     <!ELEMENT EventVenue (RoomName, Capacity, VenuePrice?, UnavailableTimes)>
@@ -21,6 +21,7 @@
     <!ELEMENT Reason (#PCDATA)>
 ]>
 
+<!-- A list of all event venues in the Gallery. -->
 <EventVenues>
     <EventVenue ID = "VENUE001">
         <RoomName>Waldron Hall</RoomName>

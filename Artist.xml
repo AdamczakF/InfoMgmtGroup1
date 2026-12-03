@@ -1,22 +1,25 @@
 <?xml version="1.0"?>
-
+<!-- A wrapper such that Artists contain many objects of Artist -->
 <!DOCTYPE Artists [
-    <!ELEMENT Artists (Artist*)>
+    <!ELEMENT Artists (Artist*)> <!-- There is an unlikely case that there are no artists related to the national art gallery and that the artists wrapper contains no artists but typically it will have 1 or more artist objects -->
     <!ATTLIST Artist ID ID #REQUIRED>
     <!ELEMENT Artist (Name, DateOfBirth?, Nationality*, Commission, ArtworkReferences?)>
-    <!ELEMENT Name (#PCDATA)>
+    <!ELEMENT Name (#PCDATA)> <!-- Every artist must have a name, it does not need to be their government name but it must be present -->
     <!ELEMENT DateOfBirth (Date)>
+    <!-- An artist may not have a known date of birth -->
     <!ELEMENT Date (Year, Month, Day)>
     <!ELEMENT Year (#PCDATA)>
     <!ELEMENT Month (#PCDATA)>
     <!ELEMENT Day (#PCDATA)>
     <!ELEMENT Nationality (#PCDATA)>
+    <!-- An artist may have 0 known nationalities or more than 0 known nationalities -->
     <!ELEMENT Commission (#PCDATA)>
     <!ELEMENT ArtworkReferences (ArtworkRef*)>
+    <!-- An Artist may not have artworks at the gallery but if they do then this points towards that artwork through its ID -->
     <!ELEMENT ArtworkRef (#PCDATA)>
 ]>
 
-<Artists>
+<Artists> <!-- Holds information on the Artist with information we deemed relevant -->
     <Artist ID="ARTIST001">
         <Name>Jeremiah Jebediah</Name>
         <DateOfBirth>
@@ -28,7 +31,7 @@
         </DateOfBirth>
         <Nationality>Swiss</Nationality>
         <Commission>15</Commission>
-        <ArtworkReferences>
+        <ArtworkReferences> <!-- Can hold zero or more references to artwork objects that the national gallery possesses -->
             <ArtworkRef>ART001</ArtworkRef>
         </ArtworkReferences>
     </Artist>

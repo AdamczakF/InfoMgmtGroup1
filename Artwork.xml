@@ -1,21 +1,24 @@
 <?xml version="1.0"?>
 
 <!DOCTYPE Artworks [
-    <!-- Global elements -->
     <!ELEMENT Artworks (Artwork*)>
     <!ATTLIST Artwork ID ID #REQUIRED ArtistRef CDATA #REQUIRED Type (Photograph | Painting | Sculpture | Other) #REQUIRED>
     <!ELEMENT Artwork (Name, Description, Value, DateOfCreation?, Record)>
+    <!-- Some details such as date of creation not necessarily being required is up to the system and user and could be updated in the future -->
     <!ELEMENT Name (#PCDATA)>
     <!ELEMENT Description (#PCDATA)>
+    <!-- Description refers to a textual description of the artwork -->
     <!ELEMENT Value (#PCDATA)>
     <!ELEMENT DateOfCreation (Date)>
     <!ELEMENT Date (Year, Month, Day)>
     <!ELEMENT Year (#PCDATA)>
     <!ELEMENT Month (#PCDATA)>
     <!ELEMENT Day (#PCDATA)>
+    <!-- Date object following standard conventions -->
 
     <!-- Record of events -->
     <!ELEMENT Record (Public*, Private*)>
+    <!-- Record holds both public and private events of which there can be zero or more of each category -->
     <!ELEMENT Public (Event*)>
     <!ELEMENT Private (Event*)>
     <!ATTLIST Event Type (Purchase | Restoration) #REQUIRED>
@@ -28,14 +31,16 @@
     <!-- Restoration-specific elements -->
     <!ELEMENT Restoration (StaffAssigned)>
     <!ELEMENT StaffAssigned (StaffRef*)>
+    <!-- No staff can be assigned to a restoration event or more than 1 staff can be assigned -->
     <!ELEMENT StaffRef (#PCDATA)>
 ]>
 
-<Artworks>
+<Artworks><!-- Holds the information that we deemed relevant for each artwork -->
     <Artwork ID="ART001" ArtistRef="ARTIST001" Type="Painting">
         <Name>Still Life</Name>
         <Description>Descriptively descriptive description</Description>
         <Value>10</Value>
+        <!-- Follows the Date convention and is not required for all artworks as some artworks may not have a known date of creation -->
         <DateOfCreation>
             <Date>
                 <Year>2002</Year>
@@ -43,7 +48,7 @@
                 <Day>25</Day>
             </Date>
         </DateOfCreation>
-        <Record>
+        <Record> <!-- Holds a history of artworks and splits it between private and public for the purpose of protecting data -->
             <Public>
                 <Event Type="Restoration">
                     <Restoration>

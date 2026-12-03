@@ -1,18 +1,42 @@
 <?xml version="1.0"?>
 
+<!-- Entity.xml stores every person and organisation that deals
+with the National Art Gallery, e.g. visitors, members, donors and
+corporate partners. Each entity is either a Person or an Organisation.
+Other documents link to an entity through its ID, e.g. each Income in
+Transaction.xml has an EntityRef that matches an ID here. Each entity
+can also link to its bookings through BookingRef. -->
 <!DOCTYPE Entities [
     <!-- Global elements -->
+    <!-- Entity* (zero or more): the gallery may have no registered
+    entities yet, and there is no upper limit on how many it can have -->
     <!ELEMENT Entities (Entity*)>
+    <!-- ID is #REQUIRED so every entity can be uniquely identified and
+    referenced from other documents (e.g. EntityRef in Transaction.xml).
+    Type is #REQUIRED and limited to Person or Organisation, so every
+    entity must say which subclass it belongs to -->
     <!ATTLIST Entity ID ID #REQUIRED Type (Person | Organisation) #REQUIRED>
+    <!-- Name, Email and Bookings have no symbol (exactly once): every
+    entity must have one name, one contact email and one Bookings list.
+    Person? and Organisation? (zero or one): an entity holds the
+    details of only the subclass given in its Type attribute -->
     <!ELEMENT Entity (Name, Email, Bookings, Person?, Organisation?)>
     <!ELEMENT Name (#PCDATA)>
     <!ELEMENT Email (#PCDATA)>
+    <!-- BookingRef* (zero or more): an entity can make many bookings, or
+    none at all (e.g. Bank of Ireland only donates, so its Bookings
+    list is empty). Because an entity can reference more than one
+    booking, each one gets its own BookingRef element instead of an
+    attribute (group convention) -->
     <!ELEMENT Bookings (BookingRef*)>
     <!ELEMENT BookingRef (#PCDATA)>
 
     <!-- Person-specific elements -->
     <!ELEMENT Person (DateOfBirth, IsMember)>
     <!ELEMENT DateOfBirth (Date)>
+    <!-- The date is split into Year, Month and Day (group convention), each
+    appearing exactly once, so a date is always complete and parts of
+    it can be queried on their own, e.g. finding everyone born in 1995 -->
     <!ELEMENT Date (Year, Month, Day)>
     <!ELEMENT Year (#PCDATA)>
     <!ELEMENT Month (#PCDATA)>
@@ -20,6 +44,9 @@
     <!ELEMENT IsMember (#PCDATA)>
 
     <!-- Organisation-specific elements -->
+    <!-- OrgType and IsPartner appear exactly once: every organisation has
+    one type (e.g. Corporate, University) and is either an official
+    gallery partner or not -->
     <!ELEMENT Organisation (OrgType, IsPartner)>
     <!ELEMENT OrgType (#PCDATA)>
     <!ELEMENT IsPartner (#PCDATA)>

@@ -1,23 +1,38 @@
 <?xml version="1.0"?>
-
+<!-- Transaction.xml stores every financial transaction of the
+National Art Gallery. Each transaction is either Income or an Expense. It is used by
+theProfitLossStatement XQuery to calculate the gallery's net surplus or
+deficit. Income records link to Entity.xml through EntityRef. -->
 <!DOCTYPE Transactions [
-    <!-- Global elements -->
-    <!ELEMENT Transactions (Transaction*)>
-    <!ATTLIST Transaction ID ID #REQUIRED Type (Income | Expense) #REQUIRED>
-    <!ELEMENT Transaction (MethodOfPayment, Amount, Income?, Expense?)>
-    <!ELEMENT MethodOfPayment (#PCDATA)>
-    <!ELEMENT Amount (#PCDATA)>
-
-    <!-- Income-specific elements -->
-    <!ELEMENT Income (IsDonation, IsProfit)>
-    <!ATTLIST Income EntityRef CDATA #REQUIRED>
-    <!ELEMENT IsDonation (#PCDATA)>
-    <!ELEMENT IsProfit (#PCDATA)>
-
-    <!-- Expense-specific elements -->
-    <!ELEMENT Expense (Name, Reason?)>
-    <!ELEMENT Name (#PCDATA)>
-    <!ELEMENT Reason (#PCDATA)>
+<!-- Global elements -->
+<!ELEMENT Transactions (Transaction*)>
+<!-- ID is #REQUIRED so every transaction can be uniquely identified.
+Type is #REQUIRED and limited to Income or Expense, so every
+transaction must say which subclass it belongs to -->
+<!ATTLIST Transaction ID ID #REQUIRED Type (Income | Expense) #REQUIRED>
+<!-- MethodOfPayment and Amount have no symbol (exactly once), every
+transaction must have one payment method and one amount.
+Income? and Expense? (zero or one), a transaction holds the
+details of only the subclass given in its Type attribute -->
+<!ELEMENT Transaction (MethodOfPayment, Amount, Income?, Expense?)>
+<!ELEMENT MethodOfPayment (#PCDATA)>
+<!ELEMENT Amount (#PCDATA)>
+<!-- Income-specific elements -->
+<!ELEMENT Income (IsDonation, IsProfit)>
+<!-- EntityRef is #REQUIRED because every income must come from someone.
+It references exactly one Entity, so it is an attribute (group
+convention). It is CDATA rather than IDREF because the Entity IDs
+are in a different file (Entity.xml), which a DTD cannot check -->
+<!ATTLIST Income EntityRef CDATA #REQUIRED>
+<!ELEMENT IsDonation (#PCDATA)>
+<!ELEMENT IsProfit (#PCDATA)>
+<!-- Expense-specific elements
+Name appears exactly once: every expense needs a name.
+Reason? (zero or one): some expenses are self-explanatory.
+-->
+<!ELEMENT Expense (Name, Reason?)>
+<!ELEMENT Name (#PCDATA)>
+<!ELEMENT Reason (#PCDATA)>
 ]>
 
 <Transactions>

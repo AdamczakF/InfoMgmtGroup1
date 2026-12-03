@@ -1,30 +1,31 @@
 <?xml version="1.0"?>
-
+<!-- This class shows the Bookings class, which has two sub classes called Tours and EventBookings. It is used for the purpose of getting event details.-->
 <!DOCTYPE Bookings [
     <!-- Global elements -->
-    <!ELEMENT Bookings (Booking*)>
-    <!ATTLIST Booking ID ID #REQUIRED Type (EventBooking | Tour) #REQUIRED EntityRef CDATA #REQUIRED>
-    <!ELEMENT Booking (DateTime, NumberOfAttendees, (EventBooking | Tour))>
-    <!ELEMENT DateTime (Date, Time)>
-    <!ELEMENT Date (Year, Month, Day)>
+    <!ELEMENT Bookings (Booking*)><!-- * because a there can be many bookings, and there can be 0 bookings too assuming the museum is doing very bad, so * makes the most sense -->
+    <!ATTLIST Booking ID ID #REQUIRED Type (EventBooking | Tour) #REQUIRED EntityRef CDATA #REQUIRED> <!-- A Booking has to be booked by someone and thats what entity ref is and that is why its required. -->
+    <!-- ID of the booking is unique and a Booking can only be of Type EventBooking or Tour, which are the child classes represented this way in XML -->
+    <!ELEMENT Booking (DateTime, NumberOfAttendees, (EventBooking | Tour))> <!-- | becayse the Booking can only be of EventBooking or Tour type. There can only be one DateTime and NumberOfAttendees -->
+    <!ELEMENT DateTime (Date, Time)> <!-- A datetime object can only have one date and one time -->
+    <!ELEMENT Date (Year, Month, Day)> <!-- A date object can only have one month, day and year -->
     <!ELEMENT Year (#PCDATA)>
     <!ELEMENT Month (#PCDATA)>
     <!ELEMENT Day (#PCDATA)>
     <!ELEMENT Time (#PCDATA)>
-    <!ELEMENT Attendees (EntityRef+)>
+    <!ELEMENT Attendees (EntityRef+)> <!-- If someone has booked an event, there has to be a minimum of one attendee and there could be many attendees, so + makes the most sense here.-->
     <!ELEMENT EntityRef (#PCDATA)>
     <!ELEMENT NumberOfAttendees (#PCDATA)>
 
     <!-- EventBooking-specific elements -->
-    <!ELEMENT EventBooking (Duration, Attendees?, StaffAssigned)>
-    <!ATTLIST EventBooking VenueRef CDATA #REQUIRED CourseRef CDATA #IMPLIED>
+    <!ELEMENT EventBooking (Duration, StaffAssigned)> <!-- There can be only one Duration and one Staff Assigned object, however, there can -->
+    <!ATTLIST EventBooking VenueRef CDATA #REQUIRED CourseRef CDATA #IMPLIED> <!-- Since an EventBooking has to have a Venue, the VenueRef is REQUIRED. The CourseRef might or might not exist since it could be a non course related booking for an event-->
     <!ELEMENT Duration (#PCDATA)>
-    <!ELEMENT StaffAssigned (StaffRef*)>
+    <!ELEMENT StaffAssigned (StaffRef*)> <!-- Depending on the kind of event, there might be many or no staff assigned which makes * the right choice-->
     <!ELEMENT StaffRef (#PCDATA)>
 
     <!-- Tour-specific elements -->
-    <!ELEMENT Tour EMPTY>
-    <!ATTLIST Tour StaffRef CDATA #REQUIRED>
+    <!ELEMENT Tour EMPTY> <!-- EMPTY because everything else is covered by the Booking main field and the attributes -->
+    <!ATTLIST Tour StaffRef CDATA #REQUIRED> <!-- There haas to be a staff ref since there has to be a tour guide thats assigned to the tour -->
 ]>
 
 <Bookings>
